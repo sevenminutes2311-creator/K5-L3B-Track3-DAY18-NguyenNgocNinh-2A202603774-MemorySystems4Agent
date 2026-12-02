@@ -1,0 +1,11 @@
+=== Bonus B1: Confidence Threshold Comparison (0.30 vs 0.70) ===
+|   Confidence threshold | Persisted fields                           |   User.md bytes | Fresh-thread recall answer                                                                                                                            |
+|------------------------|--------------------------------------------|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+|                    0.3 | name, location, profession, favorite_drink |             218 | Thông tin hiện tại của bạn: | - Tên: Quốc Bảo | - Nơi ở hiện tại: Vũng Tàu | - Nghề nghiệp hiện tại: data analyst | - Đồ uống yêu thích: matcha latte |
+|                    0.7 | name, profession                           |             113 | Thông tin hiện tại của bạn — Tên: Quốc Bảo; Nghề nghiệp hiện tại: data analyst.                                                                       |
+
+=== Bonus B2: Controlled Memory Decay Comparison (TTL=None vs TTL=2 turns) ===
+| Decay mode      | Surviving User.md facts                |   User.md bytes | Fresh-thread recall answer                                               |
+|-----------------|----------------------------------------|-----------------|--------------------------------------------------------------------------|
+| Disabled (None) | name=Tuấn Minh, favorite_drink=trà đào |             110 | Thông tin hiện tại của bạn — Tên: Tuấn Minh; Đồ uống yêu thích: trà đào. |
+| Enabled (ttl=2) | name=Tuấn Minh                         |              54 | Thông tin hiện tại của bạn — Tên: Tuấn Minh.                             |
